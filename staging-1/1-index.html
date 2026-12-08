@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#146b57">
+<title>شات</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23146b57'/%3E%3Cpath d='M26 34h48a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H46l-14 10V68h-6a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f5f6f5;
+    --surface:#ffffff;
+    --line:#e3e6e4;
+    --text:#101828;
+    --muted:#4b5563;
+    --accent:#146b57;
+    --accent-dark:#0f5344;
+    --accent-soft:#e4f1ec;
+    --danger:#b42318;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,24,40,.06), 0 6px 18px rgba(16,24,40,.05);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI","Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    overscroll-behavior-y:none;
+  }
+  button{font-family:inherit; font-size:inherit; cursor:pointer}
+  input{font-family:inherit; font-size:16px}
+  .hidden{display:none !important}
+
+  /* ---------- auth ---------- */
+  .auth-wrap{
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:24px 20px 40px;
+  }
+  .brand{text-align:center; margin-bottom:22px}
+  .brand .logo{
+    width:64px;height:64px;border-radius:20px;background:var(--accent);
+    display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+  }
+  .brand h1{margin:14px 0 4px;font-size:24px;letter-spacing:-.2px}
+  .brand p{margin:0;color:var(--muted);font-size:14px}
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:18px;
+    max-width:460px;
+    width:100%;
+    margin:0 auto;
+  }
+  .tabs{display:flex;gap:6px;background:#eef1ef;padding:4px;border-radius:12px;margin-bottom:16px}
+  .tabs button{
+    flex:1;border:0;background:transparent;color:var(--muted);
+    padding:9px 6px;border-radius:9px;font-weight:600;font-size:15px;
+  }
+  .tabs button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(16,24,40,.10)}
+
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--muted)}
+  .field input{
+    width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;
+    background:#fff;color:var(--text);outline:none;
+  }
+  .field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .field .hint{font-size:12px;color:var(--muted);margin-top:5px}
+  .field input.ltr{direction:ltr;text-align:left}
+
+  .btn{
+    width:100%;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:16px;
+    background:var(--accent);color:#fff;
+  }
+  .btn:active{background:var(--accent-dark)}
+  .btn[disabled]{opacity:.65}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+
+  .msg{font-size:14px;margin:10px 0 0;min-height:0}
+  .msg.err{color:var(--danger)}
+  .msg.ok{color:var(--accent-dark)}
+
+  /* ---------- main ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:5;background:var(--surface);
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .topbar .title{font-size:18px;font-weight:700;flex:1;min-width:0}
+  .topbar .title small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+  .icon-btn{
+    border:0;background:transparent;color:var(--accent);width:38px;height:38px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .icon-btn:active{background:var(--accent-soft)}
+
+  .list{padding:10px 10px 90px;max-width:640px;margin:0 auto}
+  .row{
+    display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;
+    background:var(--surface);border:1px solid var(--line);margin-bottom:8px;
+  }
+  .row:active{background:var(--accent-soft)}
+  .avatar{
+    width:46px;height:46px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none;
+  }
+  .row .info{flex:1;min-width:0}
+  .row .info b{display:block;font-size:15px;font-weight:700}
+  .row .info span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .meta{font-size:12px;color:var(--muted);align-self:flex-start;padding-top:3px;flex:none}
+
+  .empty{text-align:center;color:var(--muted);padding:40px 20px;font-size:15px}
+  .empty b{display:block;color:var(--text);font-size:16px;margin-bottom:6px}
+
+  .fab{
+    position:fixed;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom));
+    background:var(--accent);color:#fff;border:0;border-radius:50%;width:58px;height:58px;
+    box-shadow:0 8px 20px rgba(20,107,87,.35);display:flex;align-items:center;justify-content:center;z-index:6;
+  }
+
+  /* ---------- conversation ---------- */
+  #chatScreen{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:10}
+  .thread{
+    flex:1;overflow-y:auto;padding:14px 12px 12px;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .bubble{
+    max-width:78%;padding:9px 12px;border-radius:16px;font-size:15px;
+    white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+  }
+  .bubble .t{display:block;font-size:11px;margin-top:3px;text-align:left;opacity:.75}
+  .bubble.mine{align-self:flex-start;background:var(--accent);color:#fff;border-bottom-left-radius:5px}
+  .bubble.theirs{align-self:flex-end;background:var(--surface);border:1px solid var(--line);border-bottom-right-radius:5px}
+  .day{align-self:center;font-size:12px;color:var(--muted);background:#eceeed;border-radius:20px;padding:3px 12px;margin:6px 0}
+
+  .composer{
+    display:flex;gap:8px;align-items:flex-end;padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+    background:var(--surface);border-top:1px solid var(--line);
+  }
+  .composer textarea{
+    flex:1;resize:none;border:1px solid var(--line);border-radius:22px;padding:11px 14px;
+    max-height:120px;min-height:44px;outline:none;font-family:inherit;font-size:16px;background:#fff;color:var(--text);
+  }
+  .composer textarea:focus{border-color:var(--accent)}
+  .send{
+    border:0;background:var(--accent);color:#fff;width:44px;height:44px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .send[disabled]{opacity:.5}
+
+  /* ---------- sheet ---------- */
+  .backdrop{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:20;display:flex;align-items:flex-end}
+  .sheet{
+    background:var(--surface);width:100%;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+    max-width:640px;margin:0 auto;
+  }
+  .sheet h2{margin:0 0 4px;font-size:18px}
+  .sheet p{margin:0 0 14px;color:var(--muted);font-size:14px}
+  .toast{
+    position:fixed;inset-inline:0;bottom:80px;margin:auto;width:max-content;max-width:88%;
+    background:#101828;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;
+    box-shadow:var(--shadow);
+  }
+</style>
+</head>
+<body>
+
+<!-- تسجيل الدخول / حساب جديد -->
+<section id="authScreen" class="auth-wrap">
+  <div class="brand">
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 28h56a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H50L34 84V70H22a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8z" fill="#fff"/></svg>
+    </div>
+    <h1>شات</h1>
+    <p>محادثات خاصة بينك وبين أصحابك</p>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <button id="tabLogin" class="on" type="button">تسجيل الدخول</button>
+      <button id="tabSignup" type="button">حساب جديد</button>
+    </div>
+
+    <form id="authForm" autocomplete="on" novalidate>
+      <div class="field">
+        <label for="username">اسم المستخدم</label>
+        <input id="username" name="username" class="ltr" type="text" inputmode="latin"
+               autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="username" required>
+        <div class="hint">حروف إنجليزية صغيرة وأرقام و _ (من 3 لـ 20 حرف)</div>
+      </div>
+
+      <div class="field hidden" id="nameField">
+        <label for="displayName">الاسم اللي يظهر لأصحابك</label>
+        <input id="displayName" name="displayName" type="text" placeholder="مثلاً: عبدالله" maxlength="30">
+      </div>
+
+      <div class="field">
+        <label for="password">كلمة السر</label>
+        <input id="password" name="password" class="ltr" type="password" placeholder="••••••" required>
+        <div class="hint" id="pwHint">6 حروف أو أرقام على الأقل</div>
+      </div>
+
+      <button class="btn" id="authSubmit" type="submit">دخول</button>
+      <p class="msg" id="authMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- قائمة المحادثات -->
+<section id="mainScreen" class="hidden">
+  <div class="topbar">
+    <div class="avatar" id="meAvatar">؟</div>
+    <div class="title">
+      المحادثات
+      <small id="meLine">…</small>
+    </div>
+    <button class="icon-btn" id="logoutBtn" type="button" title="خروج" aria-label="خروج">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+    </button>
+  </div>
+  <div class="list" id="chatList"></div>
+  <button class="fab" id="newChatBtn" type="button" aria-label="محادثة جديدة">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+</section>
+
+<!-- المحادثة -->
+<section id="chatScreen" class="hidden">
+  <div class="topbar">
+    <button class="icon-btn" id="backBtn" type="button" aria-label="رجوع">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <div class="avatar" id="peerAvatar">؟</div>
+    <div class="title" id="peerTitle">…<small id="peerUser"></small></div>
+  </div>
+  <div class="thread" id="thread"></div>
+  <div class="composer">
+    <textarea id="input" rows="1" placeholder="اكتب رسالة…" enterkeyhint="send"></textarea>
+    <button class="send" id="sendBtn" type="button" aria-label="إرسال" disabled>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L3 11l7 3 3 7 7-17z"/></svg>
+    </button>
+  </div>
+</section>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
