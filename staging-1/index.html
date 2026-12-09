@@ -144,6 +144,30 @@
   .bubble.mine{align-self:flex-start;background:var(--accent);color:#fff;border-bottom-left-radius:5px}
   .bubble.theirs{align-self:flex-end;background:var(--surface);border:1px solid var(--line);border-bottom-right-radius:5px}
   .day{align-self:center;font-size:12px;color:var(--muted);background:#eceeed;border-radius:20px;padding:3px 12px;margin:6px 0}
+  .bubble .who{font-size:11px;font-weight:700;color:var(--accent-dark);margin-bottom:2px}
+
+  /* ---------- جروبات ---------- */
+  .avatar.grp{background:#e8e9fb;color:#2f3a8f}
+  .row .info span .tag{
+    display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#2f3a8f;
+    background:#e8e9fb;border-radius:20px;padding:1px 7px;margin-inline-end:6px;vertical-align:1px;
+  }
+  .topbar .title.tappable{cursor:pointer}
+  .topbar .title.tappable small{color:var(--accent-dark)}
+  .addrow{display:flex;gap:8px;align-items:center}
+  .addrow input{flex:1;min-width:0}
+  .btn.small{width:auto;padding:12px 16px;font-size:14px;border-radius:12px;flex:none}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chips-empty{font-size:12px;color:var(--muted)}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent-dark);
+    border-radius:20px;padding:5px 8px 5px 10px;font-size:13px;font-weight:600;
+  }
+  .chip-x{border:0;background:transparent;color:var(--accent-dark);font-size:16px;line-height:1;padding:0 2px}
+  .mrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .mrow:last-child{border-bottom:0}
+  .mrow .info b{display:block;font-size:15px}
+  .mrow .info span{display:block;font-size:12px;color:var(--muted)}
 
   .composer{
     display:flex;gap:8px;align-items:flex-end;padding:10px 10px calc(10px + env(safe-area-inset-bottom));
