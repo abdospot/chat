@@ -72,6 +72,13 @@ function fmtDay(v) {
   return d.toLocaleDateString("ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" });
 }
 
+// عنوان الشات: بنكتب الاسم وبعدين نرجّع سطر الاسم الصغير جواه (textContent بيمسح الأبناء)
+function setPeerTitle(title, sub) {
+  el.peerTitle.textContent = title || "";
+  el.peerTitle.appendChild(el.peerUser);
+  el.peerUser.textContent = sub || "";
+}
+
 function appError(err) {
   const msg = (err && (err.message || err.error_description || err.msg)) || "";
   const code = (err && (err.code || err.status)) || "";
@@ -514,8 +521,7 @@ async function openChat(convId) {
 
   if (error || !conv) {
     el.thread.innerHTML = `<div class="empty"><b>مش مسموح</b>المحادثة دي مش بتاعتك، فمش هتقدر تشوف رسايلها.</div>`;
-    el.peerTitle.textContent = "محادثة مقفولة";
-    el.peerUser.textContent = "";
+    setPeerTitle("محادثة مقفولة", "");
     el.peerAvatar.textContent = "!";
     el.peerAvatar.classList.remove("grp");
     el.input.disabled = true;
@@ -526,8 +532,7 @@ async function openChat(convId) {
   const peerId = conv.member_a === me.uid ? conv.member_b : conv.member_a;
   const { data: peer } = await sb.from("profiles").select("username,display_name").eq("id", peerId).maybeSingle();
   el.peerAvatar.classList.remove("grp");
-  el.peerTitle.textContent = (peer && peer.display_name) || "مستخدم";
-  el.peerUser.textContent = peer ? "@" + peer.username : "";
+  setPeerTitle((peer && peer.display_name) || "مستخدم", peer ? "@" + peer.username : "");
   el.peerAvatar.textContent = initials(peer && peer.display_name);
   el.peerTitle.classList.remove("tappable");
 
@@ -567,8 +572,7 @@ async function openGroup(groupId) {
 
   if (error || !g) {
     el.thread.innerHTML = `<div class="empty"><b>مش مسموح</b>الجروب ده مش انت عضو فيه، فمش هتقدر تشوف أعضاؤه ولا رسايله.</div>`;
-    el.peerTitle.textContent = "جروب مقفول";
-    el.peerUser.textContent = "";
+    setPeerTitle("جروب مقفول", "");
     el.peerAvatar.textContent = "!";
     el.peerAvatar.classList.remove("grp");
     el.input.disabled = true;
@@ -592,11 +596,9 @@ async function openGroup(groupId) {
 
   el.peerAvatar.classList.add("grp");
   el.peerAvatar.textContent = initials(g.name);
-  el.peerTitle.textContent = g.name;
   el.peerTitle.classList.add("tappable");
-  el.peerUser.textContent = people.length
-    ? people.map((p) => (p.id === me.uid ? "انت" : p.display_name)).join("، ")
-    : "";
+  const namesLine = people.map((p) => (p.id === me.uid ? "انت" : p.display_name)).join("، ");
+  setPeerTitle(g.name, namesLine.length <= 60 ? namesLine : people.length + " أعضاء");
 
   const { data: msgs, error: mErr } = await sb.from("group_messages")
     .select("id,sender_id,body,created_at")
